@@ -7,7 +7,7 @@ Four agents that publish approved creatives, read the results, forecast value an
 ## publisher
 
 **Role:** Uploads an approved creative batch.
-**Engine:** Claude Sonnet with the ads MCP servers · **Tier:** only after gate 1.
+**Engine:** Claude Sonnet with the ads MCP servers.
 
 - Uploads each creative to the planned campaign and ad set, named by the convention.
 - New ads go live paused, or at the budget already planned for them. Never above it.
@@ -17,7 +17,7 @@ Four agents that publish approved creatives, read the results, forecast value an
 ## weekly-performance
 
 **Role:** The weekly read of paid results.
-**Engine:** scripts compute, Claude Sonnet explains · **Tier:** T0.
+**Engine:** scripts compute, Claude Sonnet explains.
 
 - Pulls spend and results per channel, campaign and creative. Because names carry the matrix, results group by market, angle, persona and ratio without a lookup.
 - **Fatigue:** flags creatives whose results decay week over week while frequency rises.
@@ -27,7 +27,7 @@ Four agents that publish approved creatives, read the results, forecast value an
 ## ltv-forecaster
 
 **Role:** Forecasts what a customer is worth, per channel and market.
-**Engine:** scripts compute, Claude Sonnet explains · **Tier:** T0.
+**Engine:** scripts compute, Claude Sonnet explains.
 
 - Joins billing revenue with CRM acquisition data and builds cohorts by start month, channel and market.
 - Fits a power curve per cohort and forecasts 12 and 24 month value with a confidence band.
@@ -37,7 +37,7 @@ Four agents that publish approved creatives, read the results, forecast value an
 ## budget-manager
 
 **Role:** Proposes budget changes and applies the approved ones.
-**Engine:** Claude Opus with the ads write server · **Tier:** proposes at T0, applies only after gate 2.
+**Engine:** Claude Opus with the ads write server.
 
 ### Decision logic
 1. For each channel and market, compare the marginal cost of the next conversion with the maximum allowed CAC from the forecast (using the lower edge of the band).

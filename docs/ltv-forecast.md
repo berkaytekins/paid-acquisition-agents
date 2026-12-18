@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md)
 
-A method from mobile user acquisition, adapted to subscription revenue. All data on this page is fake.
+A method from mobile user acquisition, adapted to subscription revenue. The numbers below are a worked example.
 
 ## The problem
 
@@ -24,7 +24,7 @@ Cumulative LTV is the first-month revenue multiplied by the sum of `r(t)` up to 
 
 ```mermaid
 xychart-beta
-  title "Cumulative LTV per customer (fake data)"
+  title "Cumulative LTV per customer (example cohort)"
   x-axis "Month" [1, 2, 3, 4, 5, 6, 9, 12, 18, 24]
   y-axis "Value" 0 --> 1200
   line [100, 180, 250, 315, 370, 420, 545, 650, 810, 940]

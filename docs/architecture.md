@@ -38,7 +38,7 @@ sequenceDiagram
 
 Every creative is one cell of a matrix:
 
-| Dimension | Example values (fake) |
+| Dimension | Example values |
 |---|---|
 | Market | UK, DE, IT, FR, ES, TR |
 | Angle | save time on quotes, win more deals, look professional |

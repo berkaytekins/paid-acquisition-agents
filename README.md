@@ -44,21 +44,21 @@ Details in [docs/architecture.md](docs/architecture.md). The video format is in 
 
 ## The agents
 
-| Agent | Role | Tier | Engine |
-|---|---|---|---|
-| [creative-strategist](docs/agents/creative.md#creative-strategist) | Writes briefs from the market x angle x persona matrix, picks hooks from performance data | T0 | Claude Opus |
-| [capability-mapper](docs/agents/creative.md#capability-mapper) | Reads the website and the product interface, keeps the capability map current | T0, owns the map | Claude Sonnet |
-| [storyboard-writer](docs/agents/creative.md#storyboard-writer) | Scene by scene script, on-screen text, voiceover text and timing per aspect ratio | T0 | Claude Opus |
-| [image-generator](docs/agents/creative.md#image-generator) | Backgrounds, device mockups and scenes from the brand kit and reference images | Writes assets | Codex worker, orchestrated by Claude |
-| [ui-card-builder](docs/agents/creative.md#ui-card-builder) | Product UI cards in the app's real component language, with neutral sample data | Writes assets | Claude Sonnet |
-| [voiceover](docs/agents/creative.md#voiceover) | Voiceover in 6 languages, timed to the storyboard | Writes assets | ElevenLabs API |
-| [localizer](docs/agents/creative.md#localizer) | On-screen text, end cards and market-specific trust messages | Writes assets | Claude Sonnet |
-| [renderer](docs/agents/creative.md#renderer) | Composes scenes as React components and exports every ratio x language | Writes renders | Remotion |
-| [creative-qa](docs/agents/creative.md#creative-qa) | Brand kit, claims against the capability map, safe zones and platform specs | T0 | Claude Opus |
-| [publisher](docs/agents/performance.md#publisher) | Uploads approved creatives, paused or at the planned budget | After gate 1 | Claude Sonnet + ads MCP |
-| [weekly-performance](docs/agents/performance.md#weekly-performance) | Weekly report by channel and creative, fatigue and winning angles | T0 | Scripts + Claude Sonnet |
-| [ltv-forecaster](docs/agents/performance.md#ltv-forecaster) | Cohort LTV from billing and CRM data with a power curve | T0 | Scripts + Claude Sonnet |
-| [budget-manager](docs/agents/performance.md#budget-manager) | Reallocation proposals by marginal efficiency and LTV to CAC | After gate 2 | Claude Opus + ads MCP |
+| Agent | Role | Engine |
+|---|---|---|
+| [creative-strategist](docs/agents/creative.md#creative-strategist) | Writes briefs from the market x angle x persona matrix, picks hooks from performance data | Claude Opus |
+| [capability-mapper](docs/agents/creative.md#capability-mapper) | Reads the website and the product interface, keeps the capability map current | Claude Sonnet |
+| [storyboard-writer](docs/agents/creative.md#storyboard-writer) | Scene by scene script, on-screen text, voiceover text and timing per aspect ratio | Claude Opus |
+| [image-generator](docs/agents/creative.md#image-generator) | Backgrounds, device mockups and scenes from the brand kit and reference images | Codex worker, orchestrated by Claude |
+| [ui-card-builder](docs/agents/creative.md#ui-card-builder) | Product UI cards in the app's real component language, with neutral sample data | Claude Sonnet |
+| [voiceover](docs/agents/creative.md#voiceover) | Voiceover in 6 languages, timed to the storyboard | ElevenLabs API |
+| [localizer](docs/agents/creative.md#localizer) | On-screen text, end cards and market-specific trust messages | Claude Sonnet |
+| [renderer](docs/agents/creative.md#renderer) | Composes scenes as React components and exports every ratio x language | Remotion |
+| [creative-qa](docs/agents/creative.md#creative-qa) | Brand kit, claims against the capability map, safe zones and platform specs | Claude Opus |
+| [publisher](docs/agents/performance.md#publisher) | Uploads approved creatives, paused or at the planned budget | Claude Sonnet + ads MCP |
+| [weekly-performance](docs/agents/performance.md#weekly-performance) | Weekly report by channel and creative, fatigue and winning angles | Scripts + Claude Sonnet |
+| [ltv-forecaster](docs/agents/performance.md#ltv-forecaster) | Cohort LTV from billing and CRM data with a power curve | Scripts + Claude Sonnet |
+| [budget-manager](docs/agents/performance.md#budget-manager) | Reallocation proposals by marginal efficiency and LTV to CAC | Claude Opus + ads MCP |
 
 ## Guardrails
 
@@ -72,7 +72,7 @@ Details in [docs/architecture.md](docs/architecture.md). The video format is in 
 
 ## Walkthrough
 
-A fake example.
+A worked example.
 
 1. **Brief.** Weekly performance shows that the "save time on quotes" angle beats the others for one persona in one market. The strategist writes a brief for two new hooks on that angle and extends it to two more markets.
 2. **Storyboard.** The writer produces a four-scene script (hook, two product steps, outcome, end card) with on-screen text, a voiceover line per scene and timings, in 9:16, 1:1 and 16:9.
